@@ -1,0 +1,9 @@
+skeleton.png
+size:404,203
+filter:Linear,Linear
+pma:true
+bar_light
+bounds:2,41,160,160
+barrier
+bounds:164,2,238,199
+offsets:0,26,238,238
