@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru"><head>
+<link rel="preload" as="image" href="disc-open.png"><link rel="preload" as="image" href="disc-passed.png">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Капибара · 20 раундов</title>
+<link rel="preload" href="traffic.jpg" as="image"><link rel="stylesheet" href="style.css?v=hatches1"><script defer src="spine.js"></script><script defer src="sprites.js"></script><script defer src="actors.js"></script><script defer src="game.js?v=hatches1"></script>
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0">
+<defs>
+  <linearGradient id="bronze" x2=".28" y2="1">
+    <stop stop-color="#fff3cd"/><stop offset=".18" stop-color="#d79862"/>
+    <stop offset=".44" stop-color="#805342"/><stop offset=".65" stop-color="#e4a775"/>
+    <stop offset=".86" stop-color="#724235"/><stop offset="1" stop-color="#f8c08d"/>
+  </linearGradient>
+  <linearGradient id="metal" x2=".15" y2="1">
+    <stop stop-color="#a97357"/><stop offset=".45" stop-color="#6e4940"/><stop offset="1" stop-color="#382837"/>
+  </linearGradient>
+  <radialGradient id="shaft" cy=".2" r=".8">
+    <stop stop-color="#030208"/><stop offset=".73" stop-color="#110f1c"/><stop offset="1" stop-color="#47333b"/>
+  </radialGradient>
+  <pattern id="tread" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <path d="M2 5h6M12 15h6M5 12v6M15 2v6" stroke="#382333" stroke-width="4" stroke-linecap="round"/>
+    <path d="M2 4h6M12 14h6M5 11v6M15 1v6" stroke="#edb985" stroke-width="2.4" stroke-linecap="round"/>
+  </pattern>
+  <g id="bolt"><circle cx="80" cy="10" r="4.3" fill="#321e23"/><circle cx="80" cy="9.5" r="2.8" fill="#ffe1ae"/><path d="M78 11l4-3" stroke="#664135" stroke-width="1.5"/></g>
+  <g id="rim">
+    <circle cx="80" cy="80" r="78" fill="url(#bronze)" stroke="#281927" stroke-width="3"/>
+    <circle cx="80" cy="80" r="75" fill="none" stroke="#ffdda6" stroke-width="1.5"/>
+    <circle cx="80" cy="80" r="65" fill="#211626" stroke="#462832" stroke-width="2"/>
+    <use href="#bolt"/><use href="#bolt" transform="rotate(45 80 80)"/><use href="#bolt" transform="rotate(90 80 80)"/>
+    <use href="#bolt" transform="rotate(135 80 80)"/><use href="#bolt" transform="rotate(180 80 80)"/>
+    <use href="#bolt" transform="rotate(225 80 80)"/><use href="#bolt" transform="rotate(270 80 80)"/><use href="#bolt" transform="rotate(315 80 80)"/>
+  </g>
+  <g id="lid">
+    <circle cx="80" cy="80" r="61" fill="url(#metal)" stroke="url(#bronze)" stroke-width="4"/>
+    <circle cx="80" cy="80" r="57" fill="url(#tread)" opacity=".74"/>
+    <path d="M29 56H131Q143 80 131 104H29Q17 80 29 56Z" fill="#362430" stroke="url(#bronze)" stroke-width="2"/>
+    <path d="M68 35h24M68 125h24" stroke="#281b25" stroke-linecap="round" stroke-width="7"/>
+  </g>
+  <g id="pit">
+    <circle cx="80" cy="80" r="62" fill="url(#shaft)"/>
+    <path d="M54 132L65 67M106 132L95 67M58 115h44M61 96h38M64 80h32" fill="none" stroke="#725449" stroke-width="5"/>
+    <path d="M58 113h44M61 94h38M64 78h32" stroke="#c28b6a" stroke-width="2"/>
+  </g>
+</defs>
+</svg>
+
+<main id="game">
+<div class="scene"><div id="world"><div class="park"></div><div class="road" id="road"></div></div>
+<div id="hero"><div></div></div>
+</div><header><div class="left"><b>Демо-игра <i></i></b><button data-do="rules">Правила игры ⓘ</button></div>
+<div class="stats glass"><div>Коэф.<strong id="rate"></strong></div><div>Бросок<strong id="dice"></strong></div><button class="seal" data-do="rules" aria-label="ФНР · Правила игры"><svg viewBox="0 0 120 120" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <path id="arc" d="M14 60a46 46 0 0 0 92 0"/>
+  <path id="star" d="M60 7l1.6 3.5 4 .5-3 2.8.8 4-3.4-2-3.4 2 .8-4-3-2.8 4-.5Z"/>
+ </defs>
+ <circle cx="60" cy="60" r="57" fill="#262438" stroke="white" stroke-width="4"/>
+ <g fill="white">
+  <use href="#star" transform="rotate(-80 60 60)"/><use href="#star" transform="rotate(-64 60 60)"/>
+  <use href="#star" transform="rotate(-48 60 60)"/><use href="#star" transform="rotate(-32 60 60)"/>
+  <use href="#star" transform="rotate(-16 60 60)"/><use href="#star"/>
+  <use href="#star" transform="rotate(16 60 60)"/><use href="#star" transform="rotate(32 60 60)"/>
+  <use href="#star" transform="rotate(48 60 60)"/><use href="#star" transform="rotate(64 60 60)"/>
+  <use href="#star" transform="rotate(80 60 60)"/>
+  <path d="M60 19 77 28 60 37 43 28ZM43 31l15 8v15l-15-9Zm34 0-15 8v15l15-9Z"/>
+  <text font-family="Arial,sans-serif" font-weight="700" font-size="10.7" letter-spacing="1.1"><textPath href="#arc" startOffset="50%" text-anchor="middle">ЧЕСТНАЯ ИГРА</textPath></text>
+ </g>
+ <g fill="#262438">
+  <circle cx="55" cy="28" r="2"/><circle cx="65" cy="28" r="2"/>
+  <circle cx="50" cy="42" r="2"/><circle cx="66" cy="46" r="1.7"/><circle cx="70" cy="42" r="1.7"/><circle cx="74" cy="38" r="1.7"/>
+ </g>
+ <g stroke="white" stroke-width="6" fill="none">
+  <path d="M34 54v32M34 60c-14 0-14 19 0 19s14-19 0-19ZM53 56v28m15-28v28M53 69h15M79 84V59h8c12 0 12 14 0 14h-8"/>
+ </g>
+</svg>
+</button></div>
+<div class="right"><button data-do="wallet" class="glass" aria-label="Демо-баланс"><span id="cash"></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 19V4h17v16H4L3 4l12 9v9L3 14"/><circle cx="18" cy="12" r="1"/></svg></button><button class="glass icon" data-do="menu" aria-label="Меню">☰</button><button class="glass icon" data-do="full" aria-label="Полный экран">⛶</button></div></header>
+<output id="message" aria-live="polite"></output>
+<footer>
+<section class="bet glass"><div><button data-do="dec" aria-label="Уменьшить ставку">−</button><b id="stake"></b><button data-do="inc" aria-label="Увеличить ставку">+</button></div><div id="chips"></div></section>
+<section class="info glass remaining"><span>Шагов<br>осталось</span><b id="steps"></b></section>
+<section class="info glass">Возможный выигрыш<b id="potential"></b></section>
+<button id="take" data-do="take">ЗАБРАТЬ<br>ВЫИГРЫШ<span></span></button>
+<button id="go" data-do="go">Ставка</button>
+<button id="auto" data-do="auto" aria-label="Автошаги">Ⓐ</button>
+</footer>
+<dialog id="modal"><button class="close" data-do="close" aria-label="Закрыть">×</button><h2></h2><article></article></dialog>
+</main></body></html>
+
+
